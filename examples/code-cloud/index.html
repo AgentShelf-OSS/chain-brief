@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' 'self'">
+<title>Code Cloud · Chain Brief</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 26L18 6L30 26H6L18 18 30 26M18 18V6"/></g>
+    <g fill="currentColor" stroke="#0a1017" stroke-width="1.5"><circle cx="6" cy="26" r="5"/><circle cx="18" cy="6" r="5"/><circle cx="30" cy="26" r="5"/><circle cx="18" cy="18" r="4"/></g></svg>
+    <div>Chain Brief <small>by AgentShelf.ai</small></div></div>
+  <span class="product">Code Cloud</span>
+  <div class="grow"></div>
+  <button id="demo">Sample</button>
+  <button id="open"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M5 8l5-5 5 5M3 12v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Open JSON</button>
+  <input type="file" accept="application/json,.json" id="picker" hidden>
+</header>
+<main>
+  <div id="alert" role="alert" hidden></div>
+  <nav aria-label="Locations"><button id="back" title="Back (Escape)" aria-label="Back">←</button><div id="crumbs"></div></nav>
+  <div class="title"><h1 id="method"></h1><div id="totals"></div></div>
+  <div id="warning" hidden></div>
+  <section class="panel">
+    <div class="map">
+      <div class="toolbar">
+        <strong>Impact map</strong>
+        <div id="filters" aria-label="Show relationships"></div>
+      </div>
+      <div class="canvas">
+        <div id="view" tabindex="0" aria-label="Impact map. Scroll to explore or use the evidence list."><div id="space"></div></div>
+        <div id="zoom">
+          <button id="out" aria-label="Zoom out">−</button>
+          <button id="fit" aria-label="Fit graph">Fit</button>
+          <button id="in" aria-label="Zoom in">+</button>
+        </div>
+        <div id="usage" aria-live="polite"></div>
+      </div>
+      <div class="bar">
+        <span id="key"><i>●</i> Caller <i>◆</i> Test <i>↻</i> Cycle <i>⑂</i> Shared</span>
+        <div class="grow"></div>
+        <button id="expand">Expand all</button><button id="collapse">Collapse</button>
+      </div>
+    </div>
+    <aside>
+      <div id="detail" aria-live="polite"></div>
+      <div class="list-title"><strong>Visible nodes</strong><span id="shown"></span></div>
+      <div id="list"></div>
+    </aside>
+  </section>
+  <footer>
+    <div><strong>Static evidence</strong> · Coverage unknown. No tests ran.</div>
+    <div>Local only · Your export stays in this tab.</div>
+  </footer>
+</main>
+<script type="module" src="viewer.mjs"></script>
+</body>
+</html>

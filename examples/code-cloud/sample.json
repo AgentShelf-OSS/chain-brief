@@ -1,0 +1,451 @@
+{
+  "uncertain": [
+    {
+      "path": "bridge.ts",
+      "line": 3,
+      "confidence": "unresolved",
+      "reason": "receiver not established",
+      "callerHint": "quote",
+      "target": "7:cart.ts/class:Cart:1/method:total:1"
+    }
+  ],
+  "schema": 1,
+  "path": "cart.ts",
+  "symbol": "Cart.total",
+  "line": 2,
+  "declaration": {
+    "id": "7:cart.ts/class:Cart:1/method:total:1",
+    "path": "cart.ts",
+    "owners": [
+      "Cart"
+    ],
+    "name": "total",
+    "kind": "method",
+    "startLine": 2,
+    "endLine": 4,
+    "offset": 22
+  },
+  "sourceCalls": 3,
+  "sourceFiles": 1,
+  "testCalls": 1,
+  "testFiles": 1,
+  "unresolved": 1,
+  "skipped": [],
+  "calls": [
+    {
+      "path": "cart.spec.ts",
+      "line": 2,
+      "test": true,
+      "evidence": "inline new",
+      "callerHint": null,
+      "callerId": "12:cart.spec.ts/test:7",
+      "confidence": "resolved",
+      "calleeId": "7:cart.ts/class:Cart:1/method:total:1"
+    },
+    {
+      "path": "shop.ts",
+      "line": 5,
+      "test": false,
+      "evidence": "new instance",
+      "callerHint": "checkout",
+      "callerId": "7:shop.ts/function:checkout:1",
+      "confidence": "resolved",
+      "calleeId": "7:cart.ts/class:Cart:1/method:total:1"
+    },
+    {
+      "path": "shop.ts",
+      "line": 12,
+      "test": false,
+      "evidence": "inline new",
+      "callerHint": "preview",
+      "callerId": "7:shop.ts/function:preview:1",
+      "confidence": "resolved",
+      "calleeId": "7:cart.ts/class:Cart:1/method:total:1"
+    },
+    {
+      "path": "shop.ts",
+      "line": 15,
+      "test": false,
+      "evidence": "inline new",
+      "callerHint": "receipt",
+      "callerId": "7:shop.ts/function:receipt:1",
+      "confidence": "resolved",
+      "calleeId": "7:cart.ts/class:Cart:1/method:total:1"
+    }
+  ],
+  "fileReach": {
+    "files": 2,
+    "tests": 3,
+    "surfaces": {
+      "(root)": 2
+    }
+  },
+  "nearestFileTests": [
+    "cart.spec.ts",
+    "checkout.spec.ts",
+    "receipt.spec.ts"
+  ],
+  "root": "7:cart.ts/class:Cart:1/method:total:1",
+  "nodes": [
+    {
+      "id": "7:cart.ts/class:Cart:1/method:total:1",
+      "path": "cart.ts",
+      "name": "Cart.total",
+      "line": 2,
+      "hops": 0,
+      "test": false,
+      "testBlock": false,
+      "leaf": null,
+      "via": null
+    },
+    {
+      "id": "12:cart.spec.ts/test:7",
+      "path": "cart.spec.ts",
+      "name": "test",
+      "line": 2,
+      "hops": 1,
+      "test": true,
+      "testBlock": true,
+      "leaf": "test",
+      "via": 0
+    },
+    {
+      "id": "7:shop.ts/function:checkout:1",
+      "path": "shop.ts",
+      "name": "checkout",
+      "line": 3,
+      "hops": 1,
+      "test": false,
+      "testBlock": false,
+      "leaf": null,
+      "via": 1
+    },
+    {
+      "id": "7:shop.ts/function:preview:1",
+      "path": "shop.ts",
+      "name": "preview",
+      "line": 11,
+      "hops": 1,
+      "test": false,
+      "testBlock": false,
+      "leaf": null,
+      "via": 2
+    },
+    {
+      "id": "7:shop.ts/function:receipt:1",
+      "path": "shop.ts",
+      "name": "receipt",
+      "line": 14,
+      "hops": 1,
+      "test": false,
+      "testBlock": false,
+      "leaf": null,
+      "via": 3
+    },
+    {
+      "id": "16:checkout.spec.ts/test:9",
+      "path": "checkout.spec.ts",
+      "name": "test",
+      "line": 2,
+      "hops": 2,
+      "test": true,
+      "testBlock": true,
+      "leaf": "test",
+      "via": 4
+    },
+    {
+      "id": "16:checkout.spec.ts/test:26",
+      "path": "checkout.spec.ts",
+      "name": "test",
+      "line": 6,
+      "hops": 2,
+      "test": true,
+      "testBlock": true,
+      "leaf": "test",
+      "via": 5
+    },
+    {
+      "id": "7:shop.ts/function:recheck:1",
+      "path": "shop.ts",
+      "name": "recheck",
+      "line": 8,
+      "hops": 2,
+      "test": false,
+      "testBlock": false,
+      "leaf": null,
+      "via": 6
+    },
+    {
+      "id": "15:receipt.spec.ts/test:7",
+      "path": "receipt.spec.ts",
+      "name": "test",
+      "line": 2,
+      "hops": 2,
+      "test": true,
+      "testBlock": true,
+      "leaf": "test",
+      "via": 8
+    }
+  ],
+  "links": [
+    {
+      "from": "12:cart.spec.ts/test:7",
+      "to": "7:cart.ts/class:Cart:1/method:total:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "cart.spec.ts",
+      "line": 2,
+      "confidence": "resolved",
+      "evidence": "inline new"
+    },
+    {
+      "from": "7:shop.ts/function:checkout:1",
+      "to": "7:cart.ts/class:Cart:1/method:total:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "shop.ts",
+      "line": 5,
+      "confidence": "resolved",
+      "evidence": "new instance"
+    },
+    {
+      "from": "7:shop.ts/function:preview:1",
+      "to": "7:cart.ts/class:Cart:1/method:total:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "shop.ts",
+      "line": 12,
+      "confidence": "resolved",
+      "evidence": "inline new"
+    },
+    {
+      "from": "7:shop.ts/function:receipt:1",
+      "to": "7:cart.ts/class:Cart:1/method:total:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "shop.ts",
+      "line": 15,
+      "confidence": "resolved",
+      "evidence": "inline new"
+    },
+    {
+      "from": "16:checkout.spec.ts/test:9",
+      "to": "7:shop.ts/function:checkout:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "checkout.spec.ts",
+      "line": 3,
+      "confidence": "resolved",
+      "evidence": "named function import"
+    },
+    {
+      "from": "16:checkout.spec.ts/test:26",
+      "to": "7:shop.ts/function:checkout:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "checkout.spec.ts",
+      "line": 6,
+      "confidence": "resolved",
+      "evidence": "named function import"
+    },
+    {
+      "from": "7:shop.ts/function:recheck:1",
+      "to": "7:shop.ts/function:checkout:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "shop.ts",
+      "line": 9,
+      "confidence": "resolved",
+      "evidence": "local function"
+    },
+    {
+      "from": "16:checkout.spec.ts/test:9",
+      "to": "7:shop.ts/function:preview:1",
+      "type": "call",
+      "reference": "shared",
+      "path": "checkout.spec.ts",
+      "line": 4,
+      "confidence": "resolved",
+      "evidence": "named function import"
+    },
+    {
+      "from": "15:receipt.spec.ts/test:7",
+      "to": "7:shop.ts/function:receipt:1",
+      "type": "call",
+      "reference": "tree",
+      "path": "receipt.spec.ts",
+      "line": 2,
+      "confidence": "resolved",
+      "evidence": "named function import"
+    },
+    {
+      "from": "7:shop.ts/function:checkout:1",
+      "to": "7:shop.ts/function:recheck:1",
+      "type": "call",
+      "reference": "cycle",
+      "path": "shop.ts",
+      "line": 6,
+      "confidence": "resolved",
+      "evidence": "local function"
+    }
+  ],
+  "imports": [
+    {
+      "type": "import",
+      "from": "cart.spec.ts",
+      "to": "cart.ts"
+    },
+    {
+      "type": "import",
+      "from": "checkout.spec.ts",
+      "to": "shop.ts"
+    },
+    {
+      "type": "import",
+      "from": "receipt.spec.ts",
+      "to": "shop.ts"
+    },
+    {
+      "type": "import",
+      "from": "shop.ts",
+      "to": "cart.ts"
+    }
+  ],
+  "directCallers": [
+    "12:cart.spec.ts/test:7",
+    "7:shop.ts/function:checkout:1",
+    "7:shop.ts/function:preview:1",
+    "7:shop.ts/function:receipt:1"
+  ],
+  "indirectCallers": [
+    "16:checkout.spec.ts/test:9",
+    "16:checkout.spec.ts/test:26",
+    "7:shop.ts/function:recheck:1",
+    "15:receipt.spec.ts/test:7"
+  ],
+  "testPaths": [
+    {
+      "path": "cart.spec.ts",
+      "line": 2,
+      "hops": 1,
+      "steps": [
+        {
+          "id": "12:cart.spec.ts/test:7",
+          "name": "test",
+          "path": "cart.spec.ts",
+          "line": 2
+        },
+        {
+          "id": "7:cart.ts/class:Cart:1/method:total:1",
+          "name": "Cart.total",
+          "path": "cart.ts",
+          "line": 2
+        }
+      ],
+      "confidence": "resolved"
+    },
+    {
+      "path": "checkout.spec.ts",
+      "line": 2,
+      "hops": 2,
+      "steps": [
+        {
+          "id": "16:checkout.spec.ts/test:9",
+          "name": "test",
+          "path": "checkout.spec.ts",
+          "line": 3
+        },
+        {
+          "id": "7:shop.ts/function:checkout:1",
+          "name": "checkout",
+          "path": "shop.ts",
+          "line": 5
+        },
+        {
+          "id": "7:cart.ts/class:Cart:1/method:total:1",
+          "name": "Cart.total",
+          "path": "cart.ts",
+          "line": 2
+        }
+      ],
+      "confidence": "resolved"
+    },
+    {
+      "path": "checkout.spec.ts",
+      "line": 6,
+      "hops": 2,
+      "steps": [
+        {
+          "id": "16:checkout.spec.ts/test:26",
+          "name": "test",
+          "path": "checkout.spec.ts",
+          "line": 6
+        },
+        {
+          "id": "7:shop.ts/function:checkout:1",
+          "name": "checkout",
+          "path": "shop.ts",
+          "line": 5
+        },
+        {
+          "id": "7:cart.ts/class:Cart:1/method:total:1",
+          "name": "Cart.total",
+          "path": "cart.ts",
+          "line": 2
+        }
+      ],
+      "confidence": "resolved"
+    },
+    {
+      "path": "receipt.spec.ts",
+      "line": 2,
+      "hops": 2,
+      "steps": [
+        {
+          "id": "15:receipt.spec.ts/test:7",
+          "name": "test",
+          "path": "receipt.spec.ts",
+          "line": 2
+        },
+        {
+          "id": "7:shop.ts/function:receipt:1",
+          "name": "receipt",
+          "path": "shop.ts",
+          "line": 15
+        },
+        {
+          "id": "7:cart.ts/class:Cart:1/method:total:1",
+          "name": "Cart.total",
+          "path": "cart.ts",
+          "line": 2
+        }
+      ],
+      "confidence": "resolved"
+    }
+  ],
+  "coverage": "unknown",
+  "truncated": false,
+  "reasons": [],
+  "counts": {
+    "callers": 8,
+    "tests": 4,
+    "testBlocks": 4,
+    "otherTestNodes": 0,
+    "files": 5,
+    "paths": 4,
+    "visited": 9,
+    "pruned": 1,
+    "reused": 2,
+    "omitted": 0
+  },
+  "limits": {
+    "depth": 8,
+    "nodes": 512,
+    "links": 4096,
+    "helperDepth": 4,
+    "reads": 1024,
+    "bytes": 16777216,
+    "analysisBytes": 33554432,
+    "pairs": 8192
+  }
+}

@@ -1,0 +1,42 @@
+# Chain Brief is developed on GitLab and published to GitHub. See docs/git-flow.md.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "development" || $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/
+
+default:
+  image: ${CI_DEPENDENCY_PROXY_GROUP_IMAGE_PREFIX}/python:3.11-bookworm
+  tags: [agentshelf-docker]
+
+variables:
+  GIT_DEPTH: 0 # publishing compares release tags and needs main
+
+public-check:
+  stage: test
+  script:
+    - python3 -m unittest discover -s release
+    - python3 release/github.py check
+
+publish-github:
+  stage: deploy
+  needs: [public-check]
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/ && $CI_COMMIT_REF_PROTECTED == "true"
+      when: manual
+  environment:
+    name: github
+    url: https://github.com/AgentShelf-OSS/chain-brief
+  resource_group: github
+  manual_confirmation: Publish this release to AgentShelf-OSS/chain-brief on GitHub?
+  variables:
+    # Published by GitHub at https://api.github.com/meta
+    GITHUB_HOST_KEY: github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+    GIT_SSH_COMMAND: ssh -i /tmp/github-key -o IdentitiesOnly=yes -o UserKnownHostsFile=/tmp/github-host -o StrictHostKeyChecking=yes
+  script:
+    - test -s "$GITHUB_DEPLOY_KEY" || { echo "Add the GITHUB_DEPLOY_KEY file variable first. See docs/git-flow.md."; exit 1; }
+    - install -m 600 "$GITHUB_DEPLOY_KEY" /tmp/github-key
+    - echo "$GITHUB_HOST_KEY" > /tmp/github-host
+    - python3 release/github.py publish "$CI_COMMIT_TAG" --remote git@github.com:AgentShelf-OSS/chain-brief.git
+  after_script:
+    - rm -f /tmp/github-key
